@@ -1,0 +1,121 @@
+:root {
+  /* Surface & Brand Core — synced with Figma Page 01 */
+  --color-bg-white: #FFFFFF;
+  --color-bg-surface: #F8FAFC;
+  --color-text-primary: #0F172A;
+  --color-navy-primary: #1E3A8A;
+  --color-navy-dark: #172554;
+  --color-blue-accent: #2563EB;
+  --color-navy-soft: #EFF6FF;
+  --color-navy-border: #DBEAFE;
+
+  /* Emergency SOS & Status */
+  --color-sos-amber: #F59E0B;
+  --color-sos-amber-soft: #FEF3C7;
+  --color-sos-red: #DC2626;
+  --color-sos-red-dark: #B91C1C;
+  --color-sos-red-soft: #FEE2E2;
+  --color-verified-green: #16A34A;
+  --color-verified-green-soft: #DCFCE7;
+
+  /* Slate 100 - 600 */
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-sos: 0 6px 18px -2px rgba(220, 38, 38, 0.30);
+  --shadow-navy: 0 6px 16px -2px rgba(30, 58, 138, 0.24);
+}
+
+html, body {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.shadow-xs-sanji { box-shadow: var(--shadow-xs); }
+.shadow-card { box-shadow: var(--shadow-sm); }
+.shadow-floating { box-shadow: var(--shadow-md); }
+.shadow-sos { box-shadow: var(--shadow-sos); }
+.shadow-navy { box-shadow: var(--shadow-navy); }
+
+/* Header hero gradient */
+.bg-sanji-hero {
+  background: linear-gradient(120deg, #0F172A 0%, #1E3A8A 62%, #2563EB 100%);
+}
+
+/* Smooth page switch animation */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.view-enter {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Emergency pulse ring */
+@keyframes sosPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45), var(--shadow-sos); }
+  70%  { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0), var(--shadow-sos); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), var(--shadow-sos); }
+}
+.pulse-sos {
+  animation: sosPulse 2.2s infinite;
+}
+
+/* Map radar pulse */
+@keyframes radarPing {
+  0%   { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.radar-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPing 2s ease-out infinite;
+}
+
+/* Route dash animation */
+@keyframes routeDash {
+  to { stroke-dashoffset: -24; }
+}
+.route-dash-anim {
+  animation: routeDash 1.2s linear infinite;
+}
+
+/* Fleet van smooth slide */
+.van-marker-smooth {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.toast-enter {
+  animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Safe-area bottom padding on mobile */
+.pb-mobile-nav {
+  padding-bottom: 92px;
+}
+@media (min-width: 1024px) {
+  .pb-mobile-nav {
+    padding-bottom: 40px;
+  }
+}

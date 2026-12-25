@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sanji Mobile Repair — Bengkel Keliling Resmi 24 Jam</title>
+  <meta name="description" content="Prototipe aplikasi web mobile-first Sanji Mobile Repair: layanan darurat SOS, estimasi tarif transparan, live tracking mekanik ber-ID resmi, nota digital, dan garansi."/>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo-mark.svg"/>
+
+  <!-- Typography: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 50: '#EFF6FF', 100: '#DBEAFE', 600: '#2563EB', 800: '#1E3A8A', 950: '#172554' },
+            sos:  { amber: '#F59E0B', red: '#DC2626', redDark: '#B91C1C' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] min-h-screen flex flex-col">
+
+  <!-- Sticky Responsive Header (Mobile 390px + Desktop 1440px) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[68px] lg:h-[74px] flex items-center justify-between gap-3">
+      <button type="button" data-nav="home" id="header-logo" class="cursor-pointer focus:outline-none"></button>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5" aria-label="Navigasi Utama"></nav>
+
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#1E3A8A] text-xs font-semibold whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse"></span>Buka 24 Jam
+        </span>
+        <button type="button" data-action="open-sos" class="h-10 px-3.5 sm:px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-semibold shadow-sos inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <span class="hidden sm:inline">Darurat</span> SOS
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-mobile-nav"></main>
+
+  <!-- Desktop Footer -->
+  <footer class="hidden lg:block border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-10 py-5 flex items-center justify-between text-xs text-slate-500">
+      <span>© 2026 <strong>Sanji Mobile Repair</strong> — Bengkel Keliling Resmi 24 Jam</span>
+      <div class="flex items-center gap-4">
+        <button data-nav="system" class="hover:text-[#1E3A8A] font-semibold cursor-pointer">Dokumentasi UI Kit</button>
+        <a href="https://www.figma.com/design/gZBSQxPMxOJmKv7a7e7NFb" target="_blank" rel="noopener" class="hover:text-[#1E3A8A] font-semibold">Buka File Figma ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar (matching Figma nav/bottom-bar) -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-floating px-2 pt-1.5 pb-2.5 flex items-center justify-between" aria-label="Navigasi Bawah"></nav>
+
+  <!-- Modal & Toast Portals -->
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script src="js/assets.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

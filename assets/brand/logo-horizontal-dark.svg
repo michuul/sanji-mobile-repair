@@ -1,0 +1,7 @@
+<svg width="212" height="48" viewBox="0 0 212 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="14" fill="#FFFFFF"/>
+  <path d="M24 8L37 13.5V23.5C37 31.8 31.4 38.2 24 40.5C16.6 38.2 11 31.8 11 23.5V13.5L24 8Z" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M26.5 14L17.5 26H24L21.5 34L30.5 22H24L26.5 14Z" fill="#F59E0B" stroke="#D97706" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="25" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="20" letter-spacing="0.6" fill="#FFFFFF">SANJI</text>
+  <text x="60" y="39" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="1.2" fill="#FCD34D">MOBILE REPAIR · 24H</text>
+</svg>
